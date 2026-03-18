@@ -11,14 +11,13 @@ import kotlin.random.Random
 class DieFragment : Fragment() {
 
     private val DIESIDE = "sidenumber"
-
     private val ROLL_KEY = "current_role"
 
     lateinit var dieTextView: TextView
 
-    var current_roll = 1
-
+    var current_roll = 0
     var dieSides: Int = 6
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +28,7 @@ class DieFragment : Fragment() {
         }
 
         savedInstanceState?.run{
-            current_roll= getInt(ROLL_KEY)
+            current_roll = getInt(ROLL_KEY)
         }
     }
 
@@ -37,7 +36,6 @@ class DieFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_die, container, false).apply {
             dieTextView = findViewById(R.id.dieTextView)
         }
@@ -55,17 +53,17 @@ class DieFragment : Fragment() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-
         outState.putInt(ROLL_KEY, current_roll)
     }
 
     fun throwDie() {
-        current_roll = Random.nextInt(1,dieSides + 1)
+        current_roll = Random.nextInt(1, dieSides + 1)
         dieTextView.text = current_roll.toString()
     }
 
+    // Keep this correct companion object!
     companion object {
-        fun newInstance (sides: Int) = DieFragment().apply {
+        fun newInstance(sides: Int) = DieFragment().apply {
             arguments = Bundle().apply {
                 putInt(DIESIDE, sides)
             }
